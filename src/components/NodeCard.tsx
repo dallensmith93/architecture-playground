@@ -7,7 +7,7 @@ type NodeCardProps = {
   definition: ComponentDefinition;
   selected: boolean;
   connectSource: boolean;
-  onPointerDown: (event: ReactPointerEvent<HTMLDivElement>, nodeId: string) => void;
+  onPointerDown: (event: ReactPointerEvent<HTMLElement>, nodeId: string) => void;
 };
 
 export default function NodeCard({

@@ -1,7 +1,7 @@
-:root {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+﻿:root {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   color: #0f172a;
-  background: radial-gradient(circle at top left, #eef6ff 0%, #f8fafc 45%, #f1f5f9 100%);
+  background: #f8fafc;
 }
 
 * {
@@ -12,206 +12,20 @@ body {
   margin: 0;
 }
 
-button {
-  cursor: pointer;
-}
-
-.canvas-layout {
-  min-height: 100vh;
+.app {
+  min-height: 100dvh;
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 1rem;
-  padding: 1rem;
-}
-
-.palette {
-  background: #ffffff;
-  border: 1px solid #dbe4ef;
-  border-radius: 12px;
-  padding: 0.85rem;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-}
-
-.palette h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
-}
-
-.palette-help {
-  margin: 0 0 0.8rem;
-  color: #475569;
-  font-size: 0.88rem;
-}
-
-.palette ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.palette-item {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr auto;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.5rem;
-  background: #f8fafc;
-  border: 1px solid #dbe4ef;
-  border-radius: 8px;
-}
-
-.palette-item button {
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  border-radius: 6px;
-  padding: 0.2rem 0.45rem;
-}
-
-.board-shell {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 0.65rem;
-  min-width: 0;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid #dbe4ef;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-}
-
-.toolbar-group {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.toolbar button {
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  border-radius: 8px;
-  padding: 0.35rem 0.65rem;
-}
-
-.toolbar button.active {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  color: #ffffff;
-}
-
-.zoom-pill {
-  display: inline-block;
-  min-width: 58px;
+  place-items: center;
   text-align: center;
-  font-weight: 600;
+  padding: 2rem;
 }
 
-.board-status {
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1e3a8a;
-  border-radius: 10px;
-  padding: 0.5rem 0.7rem;
-  font-size: 0.9rem;
-}
-
-.canvas-board {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
-  min-height: 68vh;
-  background-color: #f8fafc;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.board-world {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 3200px;
-  height: 2200px;
-  transform-origin: top left;
-}
-
-.connections-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.node-card {
-  position: absolute;
-  width: 170px;
-  min-height: 92px;
-  padding: 0.6rem;
-  border: 2px solid #94a3b8;
-  border-radius: 11px;
-  background: #ffffff;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
-  user-select: none;
-}
-
-.node-card.selected {
-  box-shadow: 0 0 0 2px #1d4ed8, 0 8px 20px rgba(30, 64, 175, 0.2);
-}
-
-.node-card.connect-source {
-  box-shadow: 0 0 0 2px #0891b2, 0 8px 20px rgba(8, 145, 178, 0.2);
-}
-
-.node-header {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.55rem;
-}
-
-.node-icon {
-  font-size: 1.05rem;
-}
-
-.node-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: #475569;
+h1 {
+  margin: 0 0 0.75rem;
   text-transform: capitalize;
-  font-size: 0.86rem;
 }
 
-.type-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-}
-
-.board-help {
-  display: flex;
-  gap: 0.9rem;
-  flex-wrap: wrap;
-  color: #475569;
-  font-size: 0.84rem;
-}
-
-@media (max-width: 1080px) {
-  .canvas-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .palette {
-    order: 2;
-  }
+p {
+  margin: 0;
+  color: #334155;
 }

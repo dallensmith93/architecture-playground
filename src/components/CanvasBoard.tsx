@@ -89,7 +89,7 @@ export default function CanvasBoard() {
   );
 
   const handleNodePointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>, nodeId: string) => {
+    (event: ReactPointerEvent<HTMLElement>, nodeId: string) => {
       event.preventDefault();
       event.stopPropagation();
       setSelectedNodeId(nodeId);
@@ -231,13 +231,18 @@ export default function CanvasBoard() {
     })
     .filter(Boolean) as Array<{ id: string; x1: number; y1: number; x2: number; y2: number }>;
 
-  const draftConnection = connectFromId && draftPoint && nodeById[connectFromId]
-    ? {
-        ...getNodeCenter(nodeById[connectFromId]),
-        x2: draftPoint.x,
-        y2: draftPoint.y,
-      }
-    : null;
+  const draftConnection =
+    connectFromId && draftPoint && nodeById[connectFromId]
+      ? (() => {
+          const source = getNodeCenter(nodeById[connectFromId]);
+          return {
+            x1: source.x,
+            y1: source.y,
+            x2: draftPoint.x,
+            y2: draftPoint.y,
+          };
+        })()
+      : null;
 
   return (
     <div className="canvas-layout">
